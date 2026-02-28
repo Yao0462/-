@@ -1,0 +1,670 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Camera, Film, Video, Mail, Phone, MapPin, ChevronDown, Award, PlayCircle, Star, ChevronLeft, ChevronRight, Globe, X } from 'lucide-react';
+
+export default function App() {
+  const [scrollY, setScrollY] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [lang, setLang] = useState('zh'); 
+  const [selectedProject, setSelectedProject] = useState(null); 
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // 详情页开启时，锁定底层滚动
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+    return () => { document.body.style.overflow = 'auto'; };
+  }, [selectedProject]);
+
+  const portfolioData = {
+    visualStyles: [
+      {
+        title: "FILM NOIR",
+        subtitle: lang === 'zh' ? "黑色电影 · 悬疑与暗影" : "Film Noir · Suspense & Shadows",
+        image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+      },
+      {
+        title: "CINEMATIC REALISM",
+        subtitle: lang === 'zh' ? "写实电影感 · 细腻情绪" : "Cinematic Realism · Subtle Emotions",
+        image: "https://i.postimg.cc/yY4tv8pS/1-1-1-3.jpg"
+      },
+      {
+        title: "ATMOSPHERIC LIGHT",
+        subtitle: lang === 'zh' ? "情绪光影 · 视觉张力" : "Atmospheric Light · Visual Tension",
+        image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+      }
+    ],
+    projects: [
+      {
+        id: 1,
+        title: "Chained by Blood",
+        role: lang === 'zh' ? "摄影导演 (DP)" : "Director of Photography (DP)",
+        date: "2024.09 - 2025.01",
+        genre: lang === 'zh' ? "悬疑 / 黑色电影 (Film Noir)" : "Mystery / Film Noir",
+        desc: lang === 'zh' ? "围绕一场深夜命案展开。负责确定黑色电影视觉风格、器材选择与镜头设计。" : "Centered around a late-night murder. Responsible for defining the film noir visual style, equipment selection, and shot design.",
+        fullDesc: lang === 'zh' ? "本片围绕一场深夜发生的命案展开。女人Rose向警探Bruno讲述了她妹妹Lily Booth在小巷被陌生男子残忍杀害并抢走传家宝的故事。但事实真的如此吗？" : "The plot centers around a late-night murder. A woman named Rose tells Detective Bruno how her sister Lily was brutally murdered in an alley by a stranger who stole a family heirloom. But is that the real truth?",
+        responsibilities: lang === 'zh' ? [
+          "作为本片的摄影导演，我主导了全片的黑色电影(Film Noir)视觉体系构建。",
+          "视觉风格的确定 - 深入打磨黑色电影风格(Film Noir)的光影张力",
+          "器材的选择与统筹调配",
+          "核心镜头设计与分镜构图"
+        ] : [
+          "As the DP, I constructed the Film Noir visual system for the entire film.",
+          "Determining the visual style - deeply refining the Film Noir aesthetic",
+          "Selecting and managing camera and lighting equipment",
+          "Designing core shots and storyboard composition"
+        ],
+        image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80", 
+        gallery: [
+          "https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        id: 2,
+        title: "The Perfect Stranger",
+        role: lang === 'zh' ? "摄影导演 (DP)" : "Director of Photography (DP)",
+        date: "2025.10 - 2025.12",
+        genre: lang === 'zh' ? "教育短片 / 现实题材" : "Educational Short / Realism",
+        desc: lang === 'zh' ? "英国诺森比亚警察局官方合作项目。负责分镜制作、灯光布置、镜头语言分析及器材统筹。" : "Official project for Northumbria Police. Responsible for storyboarding, lighting setups, visual language analysis, and equipment coordination.",
+        fullDesc: lang === 'zh' ? "本片是英国诺森比亚警察局(Northumbria Police)官方提供机会，以网络跟踪/现实跟踪为主题，进行5分钟教育短片的制作。影片主要讲述了一位女生被认识的人在网络和现实两个方面跟踪的故事，旨在教会目标群体如何分辨“跟踪”与“正常欣赏”。" : "An official project in collaboration with the Northumbria Police, focusing on cyberstalking and physical stalking. It is a 5-minute educational short film that tells the story of a girl being stalked by an acquaintance both online and in real life, teaching the target audience how to distinguish between stalking and normal admiration.",
+        responsibilities: lang === 'zh' ? [
+          "根据导演提供的剧本进行详细的分镜制作",
+          "与灯光师合作，根据现场场地的不同进行灯光的布置",
+          "进行镜头语言的分析，以写实手法强化剧情张力",
+          "根据分镜需要以及灯光需要选择合适的摄影器材"
+        ] : [
+          "Created detailed storyboards based on the director's script",
+          "Collaborated with the gaffer to set up lighting adapted to various locations",
+          "Analyzed visual language to enhance dramatic tension with realism",
+          "Selected appropriate camera equipment based on storyboard and lighting needs"
+        ],
+        image: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", 
+        gallery: [
+          "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        id: 3,
+        title: "One Foot out The Door",
+        role: lang === 'zh' ? "第二摄影助理 (2AC)" : "2nd Assistant Camera (2AC)",
+        date: "2024.03 - 2024.04",
+        genre: lang === 'zh' ? "剧情短片 / RTS获奖作品" : "Drama Short / RTS Award Winner",
+        desc: lang === 'zh' ? "获英国皇家电视学会娱乐与喜剧剧情类奖。负责器材调配、对焦、数据交接及场记打板。" : "Won RTS North East & Border Award. Responsible for equipment management, pulling focus, data wrangling, and clapperboard.",
+        fullDesc: lang === 'zh' ? "《One Foot Out the Door》为一部 student 短片拍摄项目，围绕“离开与抉择”的主题展开，通过写实镜头语言与环境光氛围营造人物情绪张力。项目包含前期筹备、实景拍摄及后期制作的全流程。本项目荣获了英国皇家电视学会东北与边境分会奖 (RTS North East & Border Awards) 的娱乐与喜剧剧情类大奖。" : "A student short film project centered around the theme of 'leaving and choices,' using realistic visual language and ambient light to build emotional tension. It encompasses the full workflow from pre-production to post. The project won the RTS North East & Border Award for Entertainment & Comedy Drama.",
+        responsibilities: lang === 'zh' ? [
+          "负责摄影器材清点、维护与现场调配",
+          "协助一助完成对焦及镜头更换工作",
+          "管理电池、存储卡及数据交接",
+          "操作场记板，确保素材后期可准确匹配",
+          "协助布置机位与基础灯光调整"
+        ] : [
+          "Inventoried, maintained, and managed camera equipment on set",
+          "Assisted the 1AC with focus pulling and lens changes",
+          "Managed batteries, memory cards, and data wrangling",
+          "Operated the clapperboard to ensure accurate syncing in post",
+          "Assisted in camera positioning and basic lighting adjustments"
+        ],
+        image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", 
+        gallery: [
+          "https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1518134346374-184f9d21cea2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        id: 4,
+        title: "No Applause",
+        role: lang === 'zh' ? "第二摄影助理 (2AC) & 剧照摄影" : "2nd Assistant Camera (2AC) & Still Photography",
+        date: "2025.03 - 2025.05",
+        genre: lang === 'zh' ? "微恐 / 惊悚短片" : "Thriller / Horror Short",
+        desc: lang === 'zh' ? "讲述残酷舞蹈训练营的故事。负责场记工作、剧照拍摄及幕后花絮的后期发布。" : "A story about a cruel dance bootcamp. Responsible for clapperboard, still photography, and behind-the-scenes post-production.",
+        fullDesc: lang === 'zh' ? "该片主要讲述了一位年轻女子加入了一个神秘的舞蹈训练营，追逐梦想试图成为明星的过程。但是在这个过程中经历的一切都很残酷。这是一部带有微恐和惊悚元素的短片。" : "The film tells the story of a young woman who joins a mysterious dance bootcamp, chasing her dream of becoming a star. However, everything she experiences in the process is extraordinarily cruel. It is a short film with subtle horror and thriller elements.",
+        responsibilities: lang === 'zh' ? [
+          "担任第二摄影助理(2AC)，负责场记工作",
+          "记录详细分镜数据以及精确打板",
+          "全天候跟进剧照以及幕后花絮的拍摄",
+          "负责剧照的简单后期处理并进行发布跟进"
+        ] : [
+          "Served as 2nd Assistant Camera (2AC) and handled clapperboard duties",
+          "Recorded detailed shot logs and camera data",
+          "Shot on-set still photography and behind-the-scenes footage",
+          "Handled basic post-production editing for stills and managed releases"
+        ],
+        image: "https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", 
+        gallery: [
+          "https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1527011045974-4b47eb255b75?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        id: 5,
+        title: "Lingering",
+        role: lang === 'zh' ? "摄影师 (Cinematographer)" : "Cinematographer",
+        date: "2024.02 - 2024.05",
+        genre: lang === 'zh' ? "心理剧情 / 绿幕合成" : "Psychological Drama / VFX",
+        desc: lang === 'zh' ? "在绿幕背景下进行拍摄，并结合后期AE抠像制作的心理剧情短片。" : "A psychological drama shot on a green screen with After Effects compositing.",
+        fullDesc: lang === 'zh' ? "《Lingering》是一部深入探索内心世界的心理剧情短片 (Psychological Drama)。本项目主要在绿幕 (Green Screen) 影棚内完成拍摄。作为摄影师，我需要精确控制绿幕的布光均匀度，以确保后期能够完美抠像，同时运用摄影技巧外化人物的心理状态。" : "Lingering is a psychological drama short film exploring the inner world. The project was primarily shot in a green screen studio. As the cinematographer, I precisely controlled the green screen lighting to ensure perfect keying in post-production, while using visual language to externalize the character's psychological state.",
+        responsibilities: lang === 'zh' ? [
+          "担任本片的摄影师，负责前期镜头设计与现场拍摄",
+          "负责绿幕影棚专业布光，严格控制光比以确保后期完美抠像",
+          "与后期团队紧密配合，为后期 After Effects 抠图和特效制作提供高质量的前期素材",
+          "通过特定的镜头语言强化心理剧情的悬疑与压抑感"
+        ] : [
+          "Served as the cinematographer, responsible for shot design and on-set filming",
+          "Handled professional green screen lighting, strictly controlling light ratios for perfect post-production keying",
+          "Collaborated closely with the post-production team to provide high-quality footage for After Effects compositing",
+          "Enhanced the psychological suspense and tension through specific camera language"
+        ],
+        image: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", 
+        gallery: [
+          "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1535016120720-40c746a6580c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+        ]
+      }
+    ],
+    photography: [
+      { id: 1, image: "https://i.postimg.cc/Wpn40z74/Pro-Capture-One-0276.jpg", category: lang === 'zh' ? '静物摄影' : 'Still Life Photography' },
+      { id: 2, image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", category: lang === 'zh' ? '人像摄影' : 'Portrait Photography' },
+      { id: 3, image: "https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", category: lang === 'zh' ? '静物摄影' : 'Still Life Photography' },
+      { id: 4, image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", category: lang === 'zh' ? '人像摄影' : 'Portrait Photography' },
+      { id: 5, image: "https://images.unsplash.com/photo-1586730598650-6819890a59ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", category: lang === 'zh' ? '静物摄影' : 'Still Life Photography' },
+      { id: 6, image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80", category: lang === 'zh' ? '人像摄影' : 'Portrait Photography' }
+    ],
+    bts: [
+      { id: 1, image: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: lang === 'zh' ? '现场布光' : 'On-set Lighting', span: "md:col-span-2 md:row-span-2" },
+      { id: 2, image: "https://images.unsplash.com/photo-1580828369019-22204b6b8bf5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: lang === 'zh' ? '团队协作' : 'Crew Collaboration', span: "md:col-span-1 md:row-span-1" },
+      { id: 3, image: "https://images.unsplash.com/photo-1527011045974-4b47eb255b75?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: lang === 'zh' ? '设备调试' : 'Equipment Setup', span: "md:col-span-1 md:row-span-1" },
+      { id: 4, image: "https://images.unsplash.com/photo-1518134346374-184f9d21cea2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: lang === 'zh' ? '导演沟通' : 'Directing', span: "md:col-span-1 md:row-span-2" },
+      { id: 5, image: "https://images.unsplash.com/photo-1505686994434-e3fca463e27a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80", title: lang === 'zh' ? '斯坦尼康跟拍' : 'Steadicam Operating', span: "md:col-span-2 md:row-span-1" },
+      { id: 6, image: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", title: lang === 'zh' ? '外景拍摄' : 'Location Shooting', span: "md:col-span-1 md:row-span-1" }
+    ],
+    skills: lang === 'zh' ? [
+      "DaVinci Resolve (剪辑/调色)", "Premiere Pro", "After Effects", 
+      "大疆等稳定器操作", "基本斯坦尼康操作", "影视灯光设计", 
+      "镜头语言分析", "策划拍摄项目", "双语沟通能力 (EN/CN)"
+    ] : [
+      "DaVinci Resolve (Edit/Color)", "Premiere Pro", "After Effects", 
+      "DJI Stabilizers", "Basic Steadicam", "Lighting Design", 
+      "Visual Language Analysis", "Project Planning", "Bilingual (EN/CN)"
+    ]
+  };
+
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % portfolioData.visualStyles.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + portfolioData.visualStyles.length) % portfolioData.visualStyles.length);
+
+  const scrollToSection = (e, sectionId) => {
+    e.preventDefault(); 
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <div className="bg-[#050505] text-gray-200 min-h-screen font-sans selection:bg-white selection:text-black overflow-x-hidden relative">
+      <style dangerouslySetInnerHTML={{__html: `
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+SC:wght@300;400;700&display=swap');
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-noto { font-family: 'Noto Sans SC', sans-serif; }
+        .parallax-bg {
+          background-attachment: fixed;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+        .masonry-grid {
+          column-count: 1;
+          column-gap: 2rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+      `}} />
+
+      {/* --- 全屏项目详情模态框 --- */}
+      {selectedProject && (
+        <div className="fixed inset-0 z-[100] overflow-y-auto animate-in fade-in duration-500">
+          <div 
+            className="fixed inset-0 z-[-1] bg-cover bg-center transition-all duration-700"
+            style={{ 
+              backgroundImage: `url(${selectedProject.image})`,
+              filter: 'blur(100px) brightness(0.25) saturate(1.5)'
+            }}
+          />
+          <div className="fixed inset-0 z-[-1] bg-black/10 backdrop-blur-3xl" />
+
+          <button 
+            onClick={() => setSelectedProject(null)}
+            className="fixed top-6 right-6 md:top-10 md:right-10 z-[110] bg-black/50 hover:bg-white/10 p-3 rounded-full backdrop-blur-md transition-colors border border-white/10 group"
+          >
+            <X size={24} className="text-gray-400 group-hover:text-white transition-colors" />
+          </button>
+
+          <div className="relative min-h-screen">
+            <div className="relative h-[60vh] md:h-[70vh] w-full overflow-hidden">
+              <img 
+                src={selectedProject.image} 
+                alt={selectedProject.title} 
+                className="w-full h-full object-cover opacity-80"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-black/30" />
+              <div className="absolute bottom-10 left-6 md:left-20 max-w-4xl z-20">
+                <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-white/80 border border-white/30 px-3 py-1.5 rounded-sm backdrop-blur-sm mb-4 inline-block">
+                  {selectedProject.role}
+                </span>
+                <h1 className="font-cinzel text-5xl md:text-7xl text-white mt-4 mb-2 drop-shadow-lg">
+                  {selectedProject.title}
+                </h1>
+                <p className="font-noto text-gray-400 tracking-widest uppercase text-sm md:text-base">
+                  {selectedProject.genre} | {selectedProject.date}
+                </p>
+              </div>
+            </div>
+
+            <div className="max-w-4xl mx-auto px-6 py-20">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div className="md:col-span-2 space-y-12">
+                  <div>
+                    <h3 className="font-cinzel text-2xl text-white mb-6 uppercase tracking-widest border-b border-gray-800 pb-4">
+                      {lang === 'zh' ? '项目概述' : 'Project Overview'}
+                    </h3>
+                    <p className="font-noto text-gray-300 text-lg leading-relaxed font-light">
+                      {selectedProject.fullDesc}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-cinzel text-2xl text-white mb-6 uppercase tracking-widest border-b border-gray-800 pb-4">
+                      {lang === 'zh' ? '个人职责' : 'Responsibilities'}
+                    </h3>
+                    <ul className="space-y-5 font-noto text-gray-300">
+                      {selectedProject.responsibilities.map((resp, i) => (
+                        <li key={i} className="flex items-start">
+                          <span className="w-1.5 h-1.5 bg-gray-500 rounded-full mt-2.5 mr-4 flex-shrink-0" />
+                          <span className="leading-relaxed font-medium">{resp}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="md:col-span-1 space-y-8 bg-black/30 p-8 border border-white/5 h-fit rounded-sm backdrop-blur-sm">
+                  <div>
+                    <h4 className="text-xs text-gray-500 font-noto uppercase tracking-widest mb-1">{lang === 'zh' ? '角色' : 'Role'}</h4>
+                    <p className="text-gray-200 font-noto text-lg">{selectedProject.role}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-xs text-gray-500 font-noto uppercase tracking-widest mb-1">{lang === 'zh' ? '类型' : 'Genre'}</h4>
+                    <p className="text-gray-200 font-noto text-lg">{selectedProject.genre}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-xs text-gray-500 font-noto uppercase tracking-widest mb-1">{lang === 'zh' ? '时间' : 'Date'}</h4>
+                    <p className="text-gray-200 font-cinzel text-lg">{selectedProject.date}</p>
+                  </div>
+                </div>
+              </div>
+
+              {selectedProject.gallery && selectedProject.gallery.length > 0 && (
+                <div className="mt-24">
+                  <h3 className="font-cinzel text-2xl text-white mb-10 uppercase tracking-widest text-center">
+                    {lang === 'zh' ? '剧照与现场' : 'Stills & BTS'}
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {selectedProject.gallery.map((imgUrl, i) => (
+                      <img 
+                        key={i} 
+                        src={imgUrl} 
+                        alt={`Gallery ${i}`} 
+                        className="w-full aspect-video object-cover rounded-sm border border-gray-900 shadow-xl opacity-90 hover:opacity-100 transition-opacity duration-300"
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+              
+              <div className="mt-24 text-center">
+                <button 
+                  onClick={() => setSelectedProject(null)}
+                  className="font-cinzel text-gray-400 hover:text-white uppercase tracking-[0.3em] text-sm border-b border-gray-700 hover:border-white pb-1 transition-all"
+                >
+                  {lang === 'zh' ? '返回作品列表' : 'Back to Projects'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* --- 导航栏 --- */}
+      <nav className={`fixed w-full z-50 transition-all duration-500 ${scrollY > 50 && !selectedProject ? 'bg-black/80 backdrop-blur-md py-4' : 'bg-transparent py-6'} ${selectedProject ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div className="font-cinzel text-xl tracking-[0.2em] text-white">CHENG JIAYAO</div>
+          <div className="hidden md:flex space-x-8 text-sm tracking-widest uppercase text-gray-400 items-center">
+            <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="hover:text-white transition-colors">{lang === 'zh' ? '关于' : 'About'}</a>
+            <a href="#projects" onClick={(e) => scrollToSection(e, 'projects')} className="hover:text-white transition-colors">{lang === 'zh' ? '影视' : 'Films'}</a>
+            <a href="#photography" onClick={(e) => scrollToSection(e, 'photography')} className="hover:text-white transition-colors">{lang === 'zh' ? '摄影' : 'Photo'}</a>
+            <a href="#bts" onClick={(e) => scrollToSection(e, 'bts')} className="hover:text-white transition-colors">{lang === 'zh' ? '花絮' : 'BTS'}</a>
+            <a href="#experience" onClick={(e) => scrollToSection(e, 'experience')} className="hover:text-white transition-colors">{lang === 'zh' ? '经历' : 'Experience'}</a>
+            <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="hover:text-white transition-colors">{lang === 'zh' ? '联系' : 'Contact'}</a>
+            <div className="w-px h-4 bg-gray-700 mx-2"></div>
+            <button 
+              onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')}
+              className="flex items-center text-gray-300 hover:text-white transition-colors font-noto font-bold border border-gray-700 hover:border-white px-3 py-1 rounded-full bg-black/50"
+            >
+              <Globe size={14} className="mr-2" />
+              {lang === 'zh' ? 'EN' : '中'}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* --- 视觉风格轮播 --- */}
+      <section id="gallery" className="relative h-screen w-full overflow-hidden bg-black group">
+        <div 
+          className="flex h-full transition-transform duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)]"
+          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+        >
+          {portfolioData.visualStyles.map((style, index) => (
+            <div key={index} className="w-full h-full flex-shrink-0 relative">
+              <img src={style.image} alt={style.title} className="w-full h-full object-cover opacity-70" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-black/30 to-transparent opacity-90" />
+              <div className="absolute bottom-32 left-8 md:left-24 z-20">
+                <h2 className="font-cinzel text-3xl md:text-5xl lg:text-6xl text-white tracking-widest drop-shadow-2xl">{style.title}</h2>
+                <p className="font-noto text-gray-300 tracking-[0.2em] mt-6 uppercase text-sm md:text-base border-l-2 border-white pl-4">{style.subtitle}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <button onClick={prevSlide} className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-colors z-30 p-2 hidden md:block">
+          <ChevronLeft size={48} strokeWidth={1} />
+        </button>
+        <button onClick={nextSlide} className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-colors z-30 p-2 hidden md:block">
+          <ChevronRight size={48} strokeWidth={1} />
+        </button>
+
+        <div className="absolute bottom-12 left-8 md:left-24 flex space-x-4 z-30">
+          {portfolioData.visualStyles.map((_, index) => (
+            <button 
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`h-1 transition-all duration-300 ${currentSlide === index ? 'w-12 bg-white' : 'w-4 bg-white/40 hover:bg-white/70'}`}
+            />
+          ))}
+        </div>
+
+        <div className="absolute bottom-12 right-8 md:right-12 z-30 animate-bounce">
+          <a href="#intro" onClick={(e) => scrollToSection(e, 'intro')} className="text-gray-400 hover:text-white transition-colors flex flex-col items-center">
+            <span className="text-[10px] font-noto tracking-widest mb-2 uppercase">{lang === 'zh' ? '向下滚动' : 'Scroll'}</span>
+            <ChevronDown size={24} strokeWidth={1} />
+          </a>
+        </div>
+      </section>
+
+      {/* --- 个人介绍 Hero --- */}
+      <section id="intro" className="relative h-screen flex items-center justify-center overflow-hidden border-t border-white/5">
+        <div 
+          className="absolute inset-0 z-0 opacity-40 parallax-bg"
+          style={{
+            backgroundImage: "url('https://i.postimg.cc/6qyjYTF0/IMG-0037.jpg')"
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-black/50 to-[#050505] z-10" />
+        
+        <div className="relative z-20 text-center px-4 mt-20">
+          <div>
+            <h2 className="text-gray-400 tracking-[0.3em] text-sm md:text-base mb-4 uppercase">{lang === 'zh' ? '摄影摄像师/电影编导/剪辑' : 'Cinematographer & Filmmaker'}</h2>
+            <h1 className="font-cinzel text-6xl md:text-8xl lg:text-9xl text-white mb-6 tracking-wider">
+              {lang === 'zh' ? <>成<span className="mx-2 md:mx-4">佳</span>瑶</> : "CHENG JIAYAO"}
+            </h1>
+            <p className="font-noto text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-light leading-relaxed">
+              {lang === 'zh' ? (
+                <>以摄影为核心，具备从策划、拍摄到剪辑的完整影像制作能力。<br className="hidden md:block"/>能在前期即考虑成片与传播效果。</>
+              ) : (
+                <>Centering on cinematography, equipped with complete image production capabilities.<br className="hidden md:block"/>Able to consider the final film and communication effects from pre-production.</>
+              )}
+            </p>
+          </div>
+        </div>
+
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+          <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="text-gray-500 hover:text-white transition-colors">
+            <ChevronDown size={32} strokeWidth={1} />
+          </a>
+        </div>
+      </section>
+
+      {/* --- 关于 --- */}
+      <section id="about" className="py-24 md:py-32 relative z-20 bg-[#050505]">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div>
+            <div className="space-y-6">
+              <h3 className="font-cinzel text-3xl md:text-4xl text-white mb-8 relative inline-block">
+                {lang === 'zh' ? '个人简介' : 'PROFILE'}
+                <div className="absolute -bottom-2 left-0 w-1/2 h-[1px] bg-white"></div>
+              </h3>
+              <p className="font-noto text-gray-300 leading-relaxed text-lg">
+                {lang === 'zh' ? (
+                  <>您好，我是成佳瑶，21岁。<br/><br/>目前就读于英国桑德兰大学电影制作专业（本科）。将于七月毕业，随时可国内入职。期望在义乌或上海寻找影视媒体相关的工作机会。</>
+                ) : (
+                  <>Hello, I am Cheng Jiayao, 21 years old.<br/><br/>Currently an undergraduate studying Film Production at the University of Sunderland, UK. Graduating in July and available for work in China. Looking for opportunities in film and media, ideally based in Yiwu or Shanghai.</>
+                )}
+              </p>
+              <div className="flex flex-col space-y-3 pt-4 border-t border-gray-800">
+                <div className="flex items-center text-gray-400">
+                  <Star size={18} className="mr-3 text-white flex-shrink-0" />
+                  <span>{lang === 'zh' ? '执行到位，反馈及时，适应快节奏项目' : 'Strong execution, timely feedback, adaptable to fast-paced projects.'}</span>
+                </div>
+                <div className="flex items-center text-gray-400">
+                  <Camera size={18} className="mr-3 text-white flex-shrink-0" />
+                  <span>{lang === 'zh' ? '全流程掌控：策划 ➔ 拍摄 ➔ 后期' : 'Full workflow mastery: Pre-production ➔ Shooting ➔ Post-production.'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-noto font-bold text-xl tracking-widest text-white mb-6 uppercase">
+              {lang === 'zh' ? '技能优势' : 'CORE ARSENAL'}
+            </h3>
+            <div className="flex flex-wrap gap-3">
+              {portfolioData.skills.map((skill, index) => (
+                <span 
+                  key={index} 
+                  className="px-4 py-2 bg-[#111] border border-gray-800 rounded-sm text-sm font-noto text-gray-300 hover:text-white hover:border-white hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-all duration-300 cursor-default"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- 作品影视 --- */}
+      <section id="projects" className="py-24 relative bg-[#0a0a0a]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+            <div>
+              <h2 className="font-cinzel text-4xl md:text-5xl text-white tracking-wider">
+                {lang === 'zh' ? '作品介绍' : 'SELECTED WORKS'}
+              </h2>
+              <p className="text-gray-500 mt-2 font-noto tracking-widest uppercase text-sm">{lang === 'zh' ? '点击查看详细项目内容' : 'Click to view project details'}</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+            {portfolioData.projects.map((project, index) => (
+              <div 
+                key={project.id} 
+                className={`group cursor-pointer ${index % 2 !== 0 ? 'md:mt-16' : ''}`}
+                onClick={() => setSelectedProject(project)}
+              >
+                <div className="relative overflow-hidden aspect-video bg-gray-900 rounded-sm">
+                  <img src={project.image} alt={project.title} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+                  <div className="absolute bottom-0 left-0 w-full p-6 md:p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-bold uppercase tracking-widest text-white/70 border border-white/30 px-2 py-1 rounded-sm backdrop-blur-sm">{project.role}</span>
+                      <span className="text-sm font-cinzel text-gray-400">{project.date}</span>
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-cinzel text-white mb-2 group-hover:text-gray-200">{project.title}</h3>
+                    <p className="text-sm text-gray-400 mb-3 uppercase tracking-wider">{project.genre}</p>
+                    <div className="h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 transition-all duration-500 overflow-hidden">
+                      <p className="font-noto text-gray-300 text-sm leading-relaxed pt-2 border-t border-white/20">{project.desc}</p>
+                      <span className="inline-block mt-3 text-xs font-bold tracking-widest text-white uppercase border-b border-white pb-0.5">{lang === 'zh' ? '探索更多 ➔' : 'Explore More ➔'}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --- 摄影展示 (瀑布流不规则布局) --- */}
+      <section id="photography" className="py-24 relative bg-[#050505] border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="font-cinzel text-4xl md:text-5xl text-white tracking-wider mb-4">{lang === 'zh' ? '摄影展示' : 'PHOTOGRAPHY'}</h2>
+            <p className="text-gray-500 font-noto tracking-widest uppercase text-sm">{lang === 'zh' ? '静物摄影 / 人像摄影' : 'Still Life / Portrait Photography'}</p>
+          </div>
+          
+          <div className="masonry-grid">
+            {portfolioData.photography.map((item) => (
+              <div key={item.id} className="inline-block w-full mb-8 group relative overflow-hidden bg-gray-900 rounded-sm">
+                <img 
+                  src={item.image} 
+                  alt={item.category} 
+                  className="w-full h-auto opacity-80 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-700 ease-in-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+                  <span className="text-xs font-bold uppercase tracking-widest text-white/70 border border-white/30 px-3 py-1.5 rounded-sm backdrop-blur-sm w-max translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    {item.category}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --- 幕后花絮 (不规则拼贴/错落布局) --- */}
+      <section id="bts" className="py-24 relative bg-[#080808] border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center mb-16">
+            <div className="text-center md:text-left">
+              <h2 className="font-cinzel text-4xl md:text-5xl text-white tracking-wider mb-4">{lang === 'zh' ? '幕后花絮' : 'BEHIND THE SCENES'}</h2>
+              <p className="text-gray-500 font-noto tracking-widest uppercase text-sm">{lang === 'zh' ? '现场纪实 / 团队协作' : 'On-Set Moments / Crew Collaboration'}</p>
+            </div>
+            <div className="hidden md:block w-32 h-[1px] bg-white/20"></div>
+          </div>
+
+          {/* 采用了错落有致的网格系统，利用 col-span 和 row-span 创造层次感 */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px]">
+            {portfolioData.bts.map((item) => (
+              <div 
+                key={item.id} 
+                className={`group relative overflow-hidden bg-gray-900 rounded-sm cursor-pointer ${item.span || ""}`}
+              >
+                <img 
+                  src={item.image} 
+                  alt={item.title} 
+                  className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 ease-out" 
+                />
+                
+                {/* 装饰边框 - 只有在Hover时浮现，增强交互感 */}
+                <div className="absolute inset-4 border border-white/0 group-hover:border-white/20 transition-all duration-700 z-10 pointer-events-none" />
+                
+                {/* 底部文字信息 */}
+                <div className="absolute bottom-0 left-0 w-full p-6 z-20 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-[1px] bg-white"></div>
+                    <span className="font-noto text-xs text-white tracking-[0.2em] uppercase">{item.title}</span>
+                  </div>
+                </div>
+
+                {/* 渐变遮罩 */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 text-center">
+             <div className="inline-block px-8 py-3 border border-white/10 rounded-full">
+                <p className="font-noto text-xs text-gray-500 tracking-[0.3em] uppercase italic">
+                   {lang === 'zh' ? '记录影像背后的真实温度' : 'Capturing the temperature behind the lens'}
+                </p>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- 经历与教育 --- */}
+      <section id="experience" className="py-24 bg-[#050505] relative">
+        <div className="max-w-4xl mx-auto px-6">
+          <h2 className="font-cinzel text-3xl md:text-4xl text-white mb-16 text-center tracking-wider">{lang === 'zh' ? '经历与教育' : 'EXPERIENCE & EDUCATION'}</h2>
+          <div className="relative border-l border-gray-800 ml-4 md:ml-0 space-y-16">
+            <div className="relative pl-8 md:pl-10">
+              <div className="absolute w-4 h-4 bg-white rounded-full -left-[8px] top-1.5 shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
+              <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                <h3 className="text-2xl font-noto text-white font-bold">{lang === 'zh' ? '星傲摄影师' : 'Xingao Photography'} <span className="text-lg font-normal text-gray-400 ml-2">{lang === 'zh' ? '实习生' : 'Intern'}</span></h3>
+                <span className="font-cinzel text-gray-500 mt-1 md:mt-0">2024.07</span>
+              </div>
+              <ul className="list-disc list-outside ml-4 text-gray-400 font-noto space-y-2 mb-6">
+                <li>{lang === 'zh' ? '负责幕后花絮拍摄，跟随剧照摄影师拍摄定妆照与现场花絮。' : 'Responsible for BTS filming and assisting still photography.'}</li>
+              </ul>
+              <div className="bg-[#111] p-6 rounded-sm border border-gray-800">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center"><Award size={16} className="mr-2" /> {lang === 'zh' ? '实习成果' : 'Key Achievements'}</h4>
+                <ul className="space-y-2 text-sm text-gray-400 font-noto">
+                  <li><span className="text-gray-200">{lang === 'zh' ? '全流程认知：' : 'Workflow Mastery: '}</span>{lang === 'zh' ? '熟悉网络剧运营及拍摄全流程，掌握行业运作模式。' : 'Familiar with full operation and shooting process.'}</li>
+                  <li><span className="text-gray-200">{lang === 'zh' ? '方案策划：' : 'Pre-production: '}</span>{lang === 'zh' ? '参与前期拍摄方案策划，协助制定符合剧本需求的视觉呈现。' : 'Participated in visual planning.'}</li>
+                </ul>
+              </div>
+            </div>
+            <div className="relative pl-8 md:pl-10">
+              <div className="absolute w-3 h-3 bg-gray-600 rounded-full -left-[6px] top-2" />
+              <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-2">
+                <h3 className="text-xl font-noto text-white font-bold">{lang === 'zh' ? '桑德兰大学 (University of Sunderland)' : 'University of Sunderland'}</h3>
+                <span className="font-cinzel text-gray-500 mt-1 md:mt-0">2023 - 2026</span>
+              </div>
+              <p className="text-gray-400 font-noto text-lg">{lang === 'zh' ? '电影制作 (Film Production) - 本科' : "Film Production - Bachelor's Degree"}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- 联系方式 --- */}
+      <section id="contact" className="py-24 relative overflow-hidden bg-black">
+        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gray-700 to-transparent"></div>
+        <div className="absolute inset-0 opacity-10 parallax-bg" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')" }} />
+        <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
+          <h2 className="font-cinzel text-3xl text-white mb-6">{lang === 'zh' ? '期待合作' : "Let's Create Together"}</h2>
+          <p className="font-noto text-gray-400 mb-12 max-w-xl mx-auto">{lang === 'zh' ? '七月毕业可入职。期待您的回音。' : 'Available for work in July. Looking forward to hearing from you.'}</p>
+          <div className="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-12">
+            <a href="mailto:Chengjiayao0602@outlook.com" className="group flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full border border-gray-700 flex items-center justify-center mb-4 group-hover:border-white group-hover:bg-white transition-all duration-300"><Mail size={24} className="text-gray-400 group-hover:text-black transition-colors" /></div>
+              <span className="font-noto text-sm text-gray-300 group-hover:text-white transition-colors">Chengjiayao0602@outlook.com</span>
+            </a>
+            <div className="group flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full border border-gray-700 flex items-center justify-center mb-4 group-hover:border-white group-hover:bg-white transition-all duration-300 cursor-pointer"><Phone size={24} className="text-gray-400 group-hover:text-black transition-colors" /></div>
+              <span className="font-noto text-sm text-gray-300 group-hover:text-white transition-colors">130 4664 0713</span>
+            </div>
+            <div className="group flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full border border-gray-700 flex items-center justify-center mb-4 group-hover:border-white group-hover:bg-white transition-all duration-300 cursor-pointer"><MapPin size={24} className="text-gray-400 group-hover:text-black transition-colors" /></div>
+              <span className="font-noto text-sm text-gray-300 group-hover:text-white transition-colors">{lang === 'zh' ? '期望城市: 义乌、上海' : 'Expected City: Yiwu, Shanghai'}</span>
+            </div>
+          </div>
+        </div>
+        <div className="absolute bottom-6 w-full text-center text-xs text-gray-600 font-cinzel tracking-widest uppercase">© {new Date().getFullYear()} CHENG JIAYAO. {lang === 'zh' ? '版权所有' : 'ALL RIGHTS RESERVED.'}</div>
+      </section>
+    </div>
+  );
+}
